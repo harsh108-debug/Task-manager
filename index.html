@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Task Manager</h1>
+    <button id="settingsBtn" class="settings-btn">⚙️</button>
+  </header>
+
+  <main class="container">
+    <section class="task-input">
+      <input type="text" id="taskInput" placeholder="Enter task name..." />
+      <select id="categorySelect">
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Study">Study</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="date" id="dueDate" />
+      <button id="addTaskBtn">Add Task</button>
+    </section>
+    <section class="dashboard">
+  <div class="stats">
+    <p>Total: <span id="totalTasks">0</span></p>
+    <p>Completed: <span id="completedTasks">0</span></p>
+    <p>Pending: <span id="pendingTasks">0</span></p>
+  </div>
+
+  <div class="progress-bar">
+    <div id="progressFill"></div>
+  </div>
+    </section>
+
+    <section class="filters">
+  <input type="text" id="searchInput" placeholder="Search tasks..." />
+  <select id="filterCategory">
+    <option value="all">All Categories</option>
+    <option value="Work">Work</option>
+    <option value="Personal">Personal</option>
+    <option value="Study">Study</option>
+    <option value="Other">Other</option>
+  </select>
+  <select id="filterStatus">
+    <option value="all">All</option>
+    <option value="completed">Completed</option>
+    <option value="pending">Pending</option>
+  </select>
+    </section>
+
+    <section class="task-list">
+      <h2>Your Tasks</h2>
+      <ul id="tasks"></ul>
+    </section>
+  </main>
+
+  <!-- 🧩 Settings Panel -->
+  <div id="settingsPanel" class="settings-panel hidden">
+    <h3>Customize Appearance</h3>
+
+    <label>
+      Theme:
+      <select id="themeSelect">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+
+    <label>
+      Accent Color:
+      <input type="color" id="accentColorPicker" value="#4a90e2" />
+    </label>
+
+    <label>
+      Font Size:
+      <input type="range" id="fontSizeRange" min="14" max="20" value="16" />
+    </label>
+
+    <button id="closeSettings">Close</button>
+  </div>
+
+  <footer>
+    <p>Task Manager © 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
